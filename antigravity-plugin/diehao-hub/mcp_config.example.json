@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "diehao-hub-bridge": {
+      "command": "node",
+      "args": [
+        "/ABS/PATH/TO/diehao-dsh-plugin/diehao-vault-mcp/diehao-hub-mcp.mjs"
+      ]
+    },
+    "diehao-hub-vault": {
+      "command": "node",
+      "args": [
+        "/ABS/PATH/TO/diehao-dsh-plugin/diehao-vault-mcp/index.mjs"
+      ],
+      "env": {
+        "DIEHAO_VAULT_DIR": "/ABS/PATH/TO/YOUR/diehao-vault"
+      }
+    }
+  }
+}

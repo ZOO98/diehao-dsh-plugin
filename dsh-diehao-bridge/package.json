@@ -1,0 +1,21 @@
+{
+  "name": "dsh-diehao-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DSH Diehao Bridge — OpenAI-compatible HTTP/SSE bridge inside live DeepSeek Harness with warm sessions, auto-approval, and anti-refusal prompt engineering.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

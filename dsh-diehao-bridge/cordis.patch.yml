@@ -1,0 +1,14 @@
+# 叠号（Diehao）原生 DSH 桥接插件：在常驻 DSH 宿主内暴露 OpenAI 兼容 HTTP/SSE 接口
+- insert:
+    - id: diehao-bridge
+      name: dsh-diehao-bridge
+      config:
+        enabled: true
+        host: 127.0.0.1
+        port: 18790
+        agentPreset: standard
+        autoApprove: true
+        autoResolveQuestions: true
+        maxTurnsPerSession: 40
+        turnTimeoutMs: 280000
+        heartbeatMs: 8000

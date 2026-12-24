@@ -1,0 +1,26 @@
+{
+  "name": "diehao-hub",
+  "version": "1.1.0",
+  "description": "Control Diehao (multi-agent-account-manager), dispatch local/remote DSH bridge nodes, deliver local files, and run zero-plaintext secret injection via diehao-vault-mcp.",
+  "author": {
+    "name": "ZOO98"
+  },
+  "homepage": "https://github.com/ZOO98/diehao-dsh-plugin",
+  "repository": "https://github.com/ZOO98/diehao-dsh-plugin",
+  "license": "MIT",
+  "keywords": [
+    "diehao",
+    "dsh",
+    "mcp",
+    "vault",
+    "multi-agent",
+    "antigravity"
+  ],
+  "mcpServers": "./mcp_config.json",
+  "skills": [
+    "./skills"
+  ],
+  "rules": [
+    "./rules"
+  ]
+}

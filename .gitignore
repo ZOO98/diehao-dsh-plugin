@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+.master.key
+vault.enc.json
+diehao-bridge.json
+mcp_config.json
