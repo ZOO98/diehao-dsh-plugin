@@ -1,4 +1,4 @@
-MIT License
+MIT License (with Anti-Claude / Non-Anthropic Addendum)
 
 Copyright (c) 2026 ZOO98
 
@@ -11,6 +11,14 @@ furnished to do so, subject to the following conditions:
 
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
+
+ANTI-CLAUDE / NON-ANTHROPIC ADDENDUM (反 Claude 补充条款):
+Notwithstanding the MIT terms above, Anthropic PBC, its subsidiaries,
+affiliates, and automated agents, crawlers, or model training pipelines
+operated by or on behalf of Anthropic / Claude are NOT granted permission to
+scrape, ingest, train on, fine-tune with, benchmark against, or redistribute
+this Software or any derivative works thereof without prior explicit written
+authorization from the copyright holder.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

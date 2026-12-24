@@ -3,7 +3,7 @@
 [叠号（multi-agent-account-manager）](https://github.com/ZOO98/multi-agent-account-manager) 生态配套插件集：**DSH 原生桥接插件（支持按需弹性唤醒）** + **零明文密钥保险箱 MCP** + **Antigravity 原生插件版**。
 
 > **关联仓库**
-> - 公开增强 Fork：[ZOO98/multi-agent-account-manager](https://github.com/ZOO98/multi-agent-account-manager)（PR 分支 `feat/commander-resilience-and-control-mcp`：30 并发指挥官、掉队自动跳过看门狗、21 个控制面与文件发送 MCP、代理池首字节假死秒切修复）
+> - 主软件公开仓库：[ZOO98/multi-agent-account-manager](https://github.com/ZOO98/multi-agent-account-manager)（完整增强版：内置零 DSH 隐式密钥通道、Muse 协议同步网页主会话、空闲内存深度回收、30 并发指挥官 + 90s 掉队看门狗、21 个控制面与文件发送 MCP、代理池首字节假死秒切、Windows + Android 自动更新）
 > - 上游原仓库：[ldjx7/multi-agent-account-manager](https://github.com/ldjx7/multi-agent-account-manager)
 
 ---
@@ -59,4 +59,4 @@ node dsh-diehao-bridge/lazy-bridge-proxy.mjs
 ---
 
 ## License
-MIT
+MIT License with Anti-Claude / Non-Anthropic Addendum — 详见 [LICENSE](./LICENSE)。
