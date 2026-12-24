@@ -1,5 +1,7 @@
 # diehao-dsh-plugin
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 [叠号（multi-agent-account-manager）](https://github.com/ZOO98/multi-agent-account-manager) 生态配套插件集：**DSH 原生桥接插件（支持按需弹性唤醒）** + **零明文密钥保险箱 MCP** + **Antigravity 原生插件版**。
 
 > **关联仓库**
@@ -59,4 +61,4 @@ node dsh-diehao-bridge/lazy-bridge-proxy.mjs
 ---
 
 ## License
-MIT License with Anti-Claude / Non-Anthropic Addendum — 详见 [LICENSE](./LICENSE)。
+本仓库采用正版 [MIT + No Capture License (MITNC-1.1)](https://github.com/the-shop/mitnc)（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`，原 MIT + No Claude 协议正式升级版）—— 详见 [LICENSE](./LICENSE)。
