@@ -30,10 +30,11 @@
 - **`vault_sync_catalog_to_diehao_note`**：一键将所有密钥句柄整理为零明文 Markdown 目录并同步到叠号置顶笔记，供 Muse 与群聊全员共享查阅；
 - **`vault_fill_clipboard`**：网页手动登录辅助，写入剪贴板并倒计时自动清空。
 
-### 3. `antigravity-plugin/diehao-hub/` — Antigravity 原生插件版
-面向 [Google Antigravity](https://antigravity.google) 的一键式插件包，包含：
-- `diehao-hub-bridge` MCP：直连叠号本地 MCP（动态读取本地 `accounts.db` 令牌，无需硬编码）及全部本地/远端 DSH 节点；
+### 3. `antigravity-plugin/diehao-hub/` — Antigravity 原生插件版（双向协同）
+面向 [Google Antigravity](https://antigravity.google) 的一键式插件包，实现 **Antigravity ↔ 叠号双向打通**：
+- `diehao-hub-bridge` MCP：从 Antigravity 直连叠号本地 MCP（动态读取本地 `accounts.db` 令牌，无需硬编码）及全部本地/远端 DSH 节点；
 - `diehao-hub-vault` MCP：与本机 DSH 共享同一套本地加密密钥库；
+- **`scripts/agy-diehao-wrapper.mjs` + `scripts/install-into-diehao.mjs`**：反向把本机 **Antigravity CLI（`agy`）** 作为零常驻内存的 `Local CLI` 成员一键注册进叠号（`stdin` 无损多行传参、超 24 KB 自动落盘中转、支持手机端跨设备转发执行）；
 - 内置 `diehao-control` Skill 与零明文安全规则 `AGENTS.md`。
 
 ---
@@ -55,10 +56,11 @@ DSH_LAZY_DSH_BIN=/path/to/@deepseek-ai/dsh/lib/bin.js \
 node dsh-diehao-bridge/lazy-bridge-proxy.mjs
 ```
 
-### 安装 Antigravity 插件版
+### 安装 Antigravity 插件版（双向协同）
 1. 将 `antigravity-plugin/diehao-hub/` 复制到 `~/.gemini/config/plugins/diehao-hub/`；
 2. 将 `mcp_config.example.json` 重命名为 `mcp_config.json`，填入本仓库 `diehao-vault-mcp/` 的绝对路径；
-3. 在叠号桌面端设置中开启「本地 MCP 服务」即可联动。
+3. 在叠号桌面端「内置大脑 → MCP 扩展」中开启「本地 MCP 服务」即可让 Antigravity 操控叠号；
+4. （可选反向接入）关闭叠号后运行 `node ~/.gemini/config/plugins/diehao-hub/scripts/install-into-diehao.mjs --workdir /path/to/workspace`，重启叠号即可在叠号里单聊或群聊 `@Antigravity（本机）`。
 
 ---
 

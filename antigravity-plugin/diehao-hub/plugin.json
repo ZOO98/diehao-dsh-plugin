@@ -1,26 +1,12 @@
 {
   "name": "diehao-hub",
+  "displayName": "叠号 & DSH 协同中枢",
   "version": "1.1.0",
-  "description": "Control Diehao (multi-agent-account-manager), dispatch local/remote DSH bridge nodes, deliver local files, and run zero-plaintext secret injection via diehao-vault-mcp.",
-  "author": {
-    "name": "ZOO98"
-  },
-  "homepage": "https://github.com/ZOO98/diehao-dsh-plugin",
-  "repository": "https://github.com/ZOO98/diehao-dsh-plugin",
-  "license": "MIT",
-  "keywords": [
-    "diehao",
-    "dsh",
-    "mcp",
-    "vault",
-    "multi-agent",
-    "antigravity"
-  ],
-  "mcpServers": "./mcp_config.json",
-  "skills": [
-    "./skills"
-  ],
-  "rules": [
-    "./rules"
+  "description": "Bidirectional Antigravity <-> Diehao (叠号) bridge: MCP control of Diehao + Local/Tencent/AWS DSH nodes, zero-plaintext Secret Vault broker, and built-in Local CLI wrapper (`scripts/agy-diehao-wrapper.mjs`) to register Antigravity as a Diehao member.",
+  "author": "ZOO98",
+  "suggestedPrompts": [
+    "检查本机、腾讯云、AWS 三个 DSH 节点与叠号 MCP 的实时状态",
+    "用叠号 MCP 查询当前所有 Muse 账号剩余额度与代理健康状态",
+    "列出加密密钥库中的 sec:* 句柄并用零明文代理执行一次 API 查询"
   ]
 }
