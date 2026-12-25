@@ -84,12 +84,23 @@ const record = {
 };
 
 const pyScript = `
-import sqlite3, json, sys, shutil
+import sqlite3, json, sys, shutil, os, ctypes
 db_path, agent_id, payload_str = sys.argv[1], sys.argv[2], sys.argv[3]
 shutil.copy2(db_path, db_path + '.bak-agy')
 conn = sqlite3.connect(db_path)
 cur = conn.cursor()
 rec = json.loads(payload_str)
+
+# On Windows, Diehao UI splits LocalCli args on whitespace when editing an agent.
+# Convert any parent directory containing spaces to its 8.3 short path while keeping lowercase .mjs!
+if os.name == 'nt' and rec.get('args'):
+    p = rec['args'][0]
+    if ' ' in p and os.path.exists(p):
+        parent, fname = os.path.split(p)
+        buf = ctypes.create_unicode_buffer(512)
+        if ctypes.windll.kernel32.GetShortPathNameW(parent, buf, 512) > 0 and ' ' not in buf.value:
+            rec['args'][0] = os.path.join(buf.value, fname)
+
 # Preserve local host device binding if settings.webdav has syncDeviceId
 row = cur.execute("SELECT payload FROM state WHERE id = 'settings'").fetchone()
 if row and row[0]:
@@ -97,8 +108,16 @@ if row and row[0]:
     dev_id = (st.get('webdav') or {}).get('syncDeviceId')
     if dev_id:
         rec['hostDeviceId'] = dev_id
-existing = cur.execute('SELECT position FROM external_agents WHERE id = ?', (agent_id,)).fetchone()
+
+existing = cur.execute('SELECT position, payload FROM external_agents WHERE id = ?', (agent_id,)).fetchone()
 if existing:
+    try:
+        old = json.loads(existing[1])
+        for keep_key in ('avatarUrl', 'hostDeviceId', 'hostDeviceName'):
+            if old.get(keep_key) and not rec.get(keep_key):
+                rec[keep_key] = old[keep_key]
+    except Exception:
+        pass
     cur.execute('UPDATE external_agents SET payload = ? WHERE id = ?', (json.dumps(rec, ensure_ascii=False), agent_id))
     action = 'updated'
 else:
