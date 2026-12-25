@@ -70,7 +70,7 @@ function encryptJson(obj, key) {
 function decryptJson(enc, key) {
   const iv = Buffer.from(enc.iv, 'base64')
   const tag = Buffer.from(enc.tag, 'base64')
-  const ct = Buffer.from(enc.ct, 'base64')
+  const ct = Buffer.from(enc.ct || enc.data || '', 'base64')
   const decipher = createDecipheriv('aes-256-gcm', key, iv)
   decipher.setAuthTag(tag)
   const pt = Buffer.concat([decipher.update(ct), decipher.final()])
