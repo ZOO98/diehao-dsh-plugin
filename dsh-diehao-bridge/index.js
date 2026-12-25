@@ -80,6 +80,10 @@ function injectButlerSystemPrompt(messages, butlerPrompt) {
     const m = list[i]
     if (m?.role !== 'system') continue
     const existing = typeof m.content === 'string' ? m.content.trim() : ''
+    if (existing.includes('<!-- diehao-brain-workspace -->')) {
+      replaced = true
+      break
+    }
     if (!existing || DIEHAO_LEGACY_DIRECT_PROMPTS.has(existing)) {
       m.content = butlerPrompt
       replaced = true
