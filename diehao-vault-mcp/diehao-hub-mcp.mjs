@@ -62,6 +62,8 @@ print(json.dumps(out))
     if (r.status === 0 && r.stdout.trim()) {
       for (const item of JSON.parse(r.stdout.trim())) {
         const name = item.name || ''
+        const hasBaseUrl = Boolean(item.baseUrl && String(item.baseUrl).trim())
+        if (!hasBaseUrl) continue
         if (item.id === '00000000-0000-4000-8000-000000000b01' || name.includes('管家')) targets.butler = item
         else if (name.includes('腾讯云') || name.toLowerCase().includes('cloud-a')) targets.tencent = item
         else if (name.includes('AWS') || name.toLowerCase().includes('cloud-b')) targets.aws = item
