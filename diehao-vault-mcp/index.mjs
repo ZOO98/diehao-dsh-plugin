@@ -110,6 +110,23 @@ function maskSecret(val) {
   return `${s.slice(0, 3)}***${s.slice(-3)} (len=${s.length})`
 }
 
+function isSensitiveVaultField(fieldName) {
+  const low = String(fieldName || '').trim().toLowerCase()
+  if (!low) return false
+  const NON_SECRET = new Set([
+    'domain', 'api_base', 'base_url', 'url', 'endpoint', 'email', 'mail',
+    'username', 'user', 'account', 'login', 'host', 'imap_host', 'smtp_host',
+    'pop_host', 'port', 'imap_port', 'smtp_port', 'provider', 'region', 'zone',
+    'created_at', 'expires_at', 'updated_at', 'note', 'notes', 'key_name',
+    'key_status', 'key_alias', 'keystore_path', 'cert_sha256', 'fingerprint',
+    'status', 'label', 'name', 'path', 'id', 'client_id', 'app_id',
+    'project_id', 'tenant_id',
+  ])
+  if (NON_SECRET.has(low)) return false
+  if (/_(url|host|port|path|name|status|alias|at|date|email)$/.test(low)) return false
+  return /(secret|pass|pwd|key|token|cookie|auth|priv|cred|pin|otp|seed|mnemonic|bearer|session|pat|jwt|apikey)/.test(low)
+}
+
 function collectAllSecretStrings(vault) {
   const secrets = []
   for (const [alias, entry] of Object.entries(vault.entries || {})) {
@@ -118,7 +135,7 @@ function collectAllSecretStrings(vault) {
     }
     if (entry.fields && typeof entry.fields === 'object') {
       for (const [fk, fv] of Object.entries(entry.fields)) {
-        if (typeof fv === 'string' && fv.length >= 6) {
+        if (typeof fv === 'string' && fv.length >= 6 && isSensitiveVaultField(fk)) {
           secrets.push({ alias: `${alias}.${fk}`, val: fv })
         }
       }
@@ -129,15 +146,25 @@ function collectAllSecretStrings(vault) {
   return secrets
 }
 
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
 function scrubOutput(text, vault) {
-  let out = String(text ?? '')
-  if (!out) return out
-  for (const { alias, val } of collectAllSecretStrings(vault)) {
-    if (out.includes(val)) {
-      out = out.split(val).join(`[REDACTED:sec:${alias}]`)
+  const src = String(text ?? '')
+  if (!src) return src
+  const list = collectAllSecretStrings(vault)
+  if (!list.length) return src
+  const map = new Map()
+  const parts = []
+  for (const { alias, val } of list) {
+    if (!map.has(val)) {
+      map.set(val, `[REDACTED:sec:${alias}]`)
+      parts.push(escapeRegExp(val))
     }
   }
-  return out
+  const re = new RegExp(parts.join('|'), 'g')
+  return src.replace(re, (m) => map.get(m) || '[REDACTED:sec]')
 }
 
 function resolveSecretValue(vault, refExpr) {
@@ -150,10 +177,11 @@ function resolveSecretValue(vault, refExpr) {
     if (e.fields?.api_key) return String(e.fields.api_key)
     if (e.fields?.token) return String(e.fields.token)
     if (e.fields?.password) return String(e.fields.password)
+    if (e.fields?.app_password) return String(e.fields.app_password)
     throw new Error(`密钥 sec:${clean} 没有默认 secret 字段，请使用 sec:${clean}.<字段名>`)
   }
-  // Check alias.field
-  const dot = clean.indexOf('.')
+  // Check alias.field using lastIndexOf so dotted aliases (e.g. dnshe_example.cc.cd.api_key) resolve properly
+  const dot = clean.lastIndexOf('.')
   if (dot > 0) {
     const alias = clean.slice(0, dot)
     const field = clean.slice(dot + 1)

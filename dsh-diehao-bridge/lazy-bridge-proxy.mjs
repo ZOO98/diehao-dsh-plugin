@@ -250,7 +250,7 @@ function proxyRequest(req, res, bodyBuf) {
     }
   })
 
-  req.on('close', () => {
+  res.on('close', () => {
     if (!res.writableEnded) {
       upstreamReq.destroy()
     }
